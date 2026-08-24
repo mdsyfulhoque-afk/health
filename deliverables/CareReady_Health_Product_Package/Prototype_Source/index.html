@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f8fd" />
+    <meta
+      name="description"
+      content="CareReady Health is a calm, responsive patient care dashboard for appointments, secure messages, records, and daily health planning."
+    />
+    <title>CareReady Health — Care, connected</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <div class="app-shell">
+      <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-inner">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">✦</span>
+            <div>
+              <span>CareReady <span>Health</span></span>
+              <small>Connected care workspace</small>
+            </div>
+          </div>
+
+          <button class="sidebar-close icon-button subtle" id="sidebarClose" type="button" aria-label="Close navigation">
+            ×
+          </button>
+
+          <div class="workspace-switcher">
+            <div class="avatar avatar-teal">AR</div>
+            <div>
+              <strong>Alex Rivera</strong>
+              <small>Patient account</small>
+            </div>
+            <button class="icon-button subtle" aria-label="Switch account" type="button">⌄</button>
+          </div>
+
+          <nav class="main-nav" aria-label="Workspace navigation">
+            <p class="nav-label">Workspace</p>
+            <button class="nav-item active" data-view="overview" aria-current="page" type="button">
+              <span class="nav-icon" aria-hidden="true">⌂</span>Overview
+            </button>
+            <button class="nav-item" data-view="messages" type="button">
+              <span class="nav-icon" aria-hidden="true">▱</span>Messages <span class="nav-badge">3</span>
+            </button>
+            <button class="nav-item" data-view="appointments" type="button">
+              <span class="nav-icon" aria-hidden="true">□</span>Appointments
+            </button>
+            <button class="nav-item" data-view="care-plan" type="button">
+              <span class="nav-icon" aria-hidden="true">♧</span>My care plan
+            </button>
+            <button class="nav-item" data-view="records" type="button">
+              <span class="nav-icon" aria-hidden="true">▤</span>Health records
+            </button>
+
+            <p class="nav-label nav-label-spaced">Support</p>
+            <button class="nav-item" data-view="help" type="button">
+              <span class="nav-icon" aria-hidden="true">?</span>Help center
+            </button>
+            <button class="nav-item" data-view="settings" type="button">
+              <span class="nav-icon" aria-hidden="true">⚙</span>Settings
+            </button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="privacy-note">
+              <span aria-hidden="true">✓</span>
+              <div>
+                <strong>Your data is protected</strong>
+                <small>Encrypted and private</small>
+              </div>
+            </div>
+
+            <div class="sidebar-user">
+              <div class="avatar avatar-coral">AR</div>
+              <div>
+                <strong>Alex Rivera</strong>
+                <small>alex.rivera@email.com</small>
+              </div>
+              <button class="icon-button subtle" aria-label="More account options" type="button">⋯</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <header class="topbar">
+          <button
+            class="mobile-menu icon-button"
+            id="menuButton"
+            type="button"
+            aria-label="Open navigation"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+
+          <div class="breadcrumb" aria-label="Current location">
+            <span>Workspace</span>
+            <span class="crumb-separator">/</span>
+            <strong id="pageTitle">Overview</strong>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="search-box" aria-label="Search views">
+              <span aria-hidden="true">⌕</span>
+              <input id="globalSearch" type="search" placeholder="Search views" aria-label="Search views" />
+              <kbd>Ctrl K</kbd>
+            </label>
+            <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications" type="button">
+              <span aria-hidden="true">♧</span>
+              <i aria-hidden="true"></i>
+            </button>
+            <div class="avatar avatar-coral" aria-label="Patient avatar">AR</div>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="view active-view" id="overviewView" data-view-panel="overview">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow">Tuesday, 15 July 2026</p>
+                <h1>Good morning, Alex <span class="wave" aria-hidden="true">✦</span></h1>
+                <p class="muted intro">Your care team is here when you need them. Here is your health snapshot.</p>
+              </div>
+              <button class="primary-button" data-action="book" type="button"><span aria-hidden="true">＋</span> Book an appointment</button>
+            </div>
+
+            <div class="insight-banner panel">
+              <div class="insight-icon" aria-hidden="true">✦</div>
+              <div class="insight-copy">
+                <strong>A small win worth celebrating</strong>
+                <p>You have taken your medication on time for 6 days in a row. Keep the momentum going!</p>
+              </div>
+              <button class="text-button" data-action="dismiss-insight" type="button">Dismiss <span aria-hidden="true">→</span></button>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <h2>Your health at a glance</h2>
+                <p class="muted">Updated just now from your connected devices</p>
+              </div>
+              <button class="date-filter" id="dateFilter" type="button">Last 7 days <span aria-hidden="true">⌄</span></button>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric-card">
+                <div class="card-top">
+                  <span class="metric-label">Heart rate</span>
+                  <span class="metric-icon pink" aria-hidden="true">♥</span>
+                </div>
+                <div class="metric-value">72 <small>bpm</small></div>
+                <div class="metric-trend positive">↗ 4.2% <span>vs last week</span></div>
+                <div class="sparkline pink-line" aria-hidden="true">
+                  <span style="height: 35%"></span>
+                  <span style="height: 48%"></span>
+                  <span style="height: 42%"></span>
+                  <span style="height: 58%"></span>
+                  <span style="height: 44%"></span>
+                  <span style="height: 64%"></span>
+                  <span style="height: 59%"></span>
+                  <span style="height: 78%"></span>
+                  <span style="height: 69%"></span>
+                  <span style="height: 88%"></span>
+                </div>
+              </article>
+
+              <article class="metric-card">
+                <div class="card-top">
+                  <span class="metric-label">Sleep</span>
+                  <span class="metric-icon purple" aria-hidden="true">☾</span>
+                </div>
+                <div class="metric-value">7h 42<small>m</small></div>
+                <div class="metric-trend positive">↗ 8.7% <span>vs last week</span></div>
+                <div class="sparkline purple-line" aria-hidden="true">
+                  <span style="height: 65%"></span>
+                  <span style="height: 48%"></span>
+                  <span style="height: 72%"></span>
+                  <span style="height: 54%"></span>
+                  <span style="height: 80%"></span>
+                  <span style="height: 68%"></span>
+                  <span style="height: 91%"></span>
+                  <span style="height: 74%"></span>
+                  <span style="height: 82%"></span>
+                  <span style="height: 95%"></span>
+                </div>
+              </article>
+
+              <article class="metric-card">
+                <div class="card-top">
+                  <span class="metric-label">Steps</span>
+                  <span class="metric-icon orange" aria-hidden="true">✧</span>
+                </div>
+                <div class="metric-value">6,842</div>
+                <div class="metric-trend neutral">→ 1.1% <span>vs last week</span></div>
+                <div class="sparkline orange-line" aria-hidden="true">
+                  <span style="height: 42%"></span>
+                  <span style="height: 62%"></span>
+                  <span style="height: 52%"></span>
+                  <span style="height: 78%"></span>
+                  <span style="height: 66%"></span>
+                  <span style="height: 81%"></span>
+                  <span style="height: 60%"></span>
+                  <span style="height: 74%"></span>
+                  <span style="height: 68%"></span>
+                  <span style="height: 90%"></span>
+                </div>
+              </article>
+
+              <article class="metric-card">
+                <div class="card-top">
+                  <span class="metric-label">Stress level</span>
+                  <span class="metric-icon teal" aria-hidden="true">◒</span>
+                </div>
+                <div class="metric-value">Low</div>
+                <div class="metric-trend positive">↓ 12.4% <span>vs last week</span></div>
+                <div class="stress-meter" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <b>Balanced</b>
+                </div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="panel appointments-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Upcoming appointments</h2>
+                    <p class="muted">Stay on top of your care</p>
+                  </div>
+                  <button class="link-button" data-view-target="appointments" type="button">
+                    View all <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div class="appointment-list">
+                  <div class="appointment-item">
+                    <div class="appointment-date">
+                      <strong>18</strong>
+                      <span>Jul</span>
+                    </div>
+                    <div class="appointment-info">
+                      <strong>Dr. Maya Chen</strong>
+                      <span>Primary care · Video visit</span>
+                      <small>10:30 AM · 30 min</small>
+                    </div>
+                    <button class="more-button" aria-label="Appointment options" type="button">⋯</button>
+                  </div>
+
+                  <div class="appointment-item">
+                    <div class="appointment-date lavender">
+                      <strong>26</strong>
+                      <span>Jul</span>
+                    </div>
+                    <div class="appointment-info">
+                      <strong>Dr. Daniel Brooks</strong>
+                      <span>Cardiology · In clinic</span>
+                      <small>02:00 PM · 45 min</small>
+                    </div>
+                    <button class="more-button" aria-label="Appointment options" type="button">⋯</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel messages-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Recent messages <span class="count-pill">3 new</span></h2>
+                    <p class="muted">Keep your care team in the loop</p>
+                  </div>
+                  <button class="link-button" data-view-target="messages" type="button">
+                    Open inbox <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div class="message-list">
+                  <button class="message-item unread" type="button">
+                    <div class="avatar avatar-blue">MC</div>
+                    <div class="message-copy">
+                      <strong>Dr. Maya Chen <span class="message-time">9:42 AM</span></strong>
+                      <p>Your lab results look good. I have added a note...</p>
+                    </div>
+                    <i class="unread-dot" aria-hidden="true"></i>
+                  </button>
+
+                  <button class="message-item unread" type="button">
+                    <div class="avatar avatar-green">JK</div>
+                    <div class="message-copy">
+                      <strong>Jordan Kim, RN <span class="message-time">Yesterday</span></strong>
+                      <p>Just checking in - how are you feeling after...</p>
+                    </div>
+                    <i class="unread-dot" aria-hidden="true"></i>
+                  </button>
+
+                  <button class="message-item" type="button">
+                    <div class="avatar avatar-lavender">DS</div>
+                    <div class="message-copy">
+                      <strong>CareReady Health care team <span class="message-time">Mon</span></strong>
+                      <p>Your appointment reminder for July 18</p>
+                    </div>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div class="lower-grid">
+              <article class="panel care-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Today&apos;s care plan</h2>
+                    <p class="muted">Simple steps, meaningful progress</p>
+                  </div>
+                  <button class="link-button" data-view-target="care-plan" type="button">
+                    See plan <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div class="progress-row">
+                <div class="progress-ring" style="--progress: 241deg">
+                    <strong>67%</strong>
+                    <span>done</span>
+                  </div>
+                  <div class="progress-copy">
+                    <strong>You are doing great, Alex!</strong>
+                    <p>2 of 3 daily goals complete. One more step to go.</p>
+                    <div class="goal-status">
+                      <span class="check done" aria-hidden="true">✓</span>
+                      Take morning medication <span class="goal-time">8:00 AM</span>
+                    </div>
+                    <div class="goal-status">
+                      <span class="check done" aria-hidden="true">✓</span>
+                      20-minute movement <span class="goal-time">Completed</span>
+                    </div>
+                    <div class="goal-status">
+                      <span class="check pending" aria-hidden="true"></span>
+                      Drink 8 glasses of water <span class="goal-time">5 / 8</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel connect-panel">
+                <div class="connect-illustration" aria-hidden="true">
+                  <div class="circle-orbit orbit-one"></div>
+                  <div class="circle-orbit orbit-two"></div>
+                  <div class="connect-core">✦</div>
+                </div>
+                <div>
+                  <h2>Connect your care</h2>
+                  <p class="muted">Link a wearable or health record to give your team a clearer picture.</p>
+                  <button class="secondary-button" data-action="connect" type="button">
+                    Connect a device <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="messagesView" data-view-panel="messages" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">Your care team</p>
+                <h1>Messages</h1>
+                <p class="muted">A secure space to ask questions and share updates.</p>
+              </div>
+              <button class="primary-button" data-action="compose" type="button"><span aria-hidden="true">＋</span> New message</button>
+            </div>
+
+            <div class="inbox-layout">
+              <div class="inbox-list panel">
+                <div class="inbox-toolbar">
+                  <strong>Inbox <span class="count-pill">3 new</span></strong>
+                  <button class="icon-button subtle" type="button" aria-label="Inbox options">⋯</button>
+                </div>
+
+                <div class="filter-tabs" role="tablist" aria-label="Message filters">
+                  <button class="selected" type="button">All</button>
+                  <button type="button">Unread</button>
+                  <button type="button">Archived</button>
+                </div>
+
+                <button class="inbox-row selected-row" type="button">
+                  <div class="avatar avatar-blue">MC</div>
+                  <div>
+                    <strong>Dr. Maya Chen</strong>
+                    <small>Your lab results look good. I have added a note...</small>
+                  </div>
+                  <time>9:42 AM</time>
+                </button>
+
+                <button class="inbox-row" type="button">
+                  <div class="avatar avatar-green">JK</div>
+                  <div>
+                    <strong>Jordan Kim, RN</strong>
+                    <small>Just checking in - how are you feeling after...</small>
+                  </div>
+                  <time>Yesterday</time>
+                </button>
+
+                <button class="inbox-row" type="button">
+                  <div class="avatar avatar-lavender">DS</div>
+                  <div>
+                    <strong>CareReady Health care team</strong>
+                    <small>Your appointment reminder for July 18</small>
+                  </div>
+                  <time>Mon</time>
+                </button>
+              </div>
+
+              <div class="conversation panel">
+                <div class="conversation-header">
+                  <div class="avatar avatar-blue">MC</div>
+                  <div>
+                    <strong>Dr. Maya Chen</strong>
+                    <small><span class="online-dot" aria-hidden="true"></span> Usually replies within a few hours</small>
+                  </div>
+                  <button class="icon-button subtle" type="button" aria-label="Conversation options">⋯</button>
+                </div>
+
+                <div class="conversation-body">
+                  <div class="conversation-date">Today</div>
+                  <div class="bubble doctor-bubble">
+                    <p>Your lab results are back, Alex. Everything looks good overall. Your cholesterol is trending in the right direction.</p>
+                    <time>9:42 AM</time>
+                  </div>
+                  <div class="bubble patient-bubble">
+                    <p>That is great to hear! Is there anything I should focus on before our next appointment?</p>
+                    <time>9:51 AM</time>
+                  </div>
+                  <div class="bubble doctor-bubble">
+                    <p>Keep up the regular movement and balanced meals. I have added a short guide to your care plan.</p>
+                    <time>10:02 AM</time>
+                  </div>
+                </div>
+
+                <form class="message-composer" id="messageComposer">
+                  <button class="attach-button" type="button" aria-label="Attach a file">＋</button>
+                  <input
+                    id="messageInput"
+                    aria-label="Write a secure message"
+                    placeholder="Write a secure message..."
+                    autocomplete="off"
+                  />
+                  <button class="send-button" type="submit" aria-label="Send message">↑</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="appointmentsView" data-view-panel="appointments" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">Your schedule</p>
+                <h1>Appointments</h1>
+                <p class="muted">Plan ahead with the people who support your health.</p>
+              </div>
+              <button class="primary-button" data-action="book" type="button"><span aria-hidden="true">＋</span> Book an appointment</button>
+            </div>
+
+            <div class="appointment-board">
+              <article class="panel next-appointment">
+                <div class="next-tag">Next appointment</div>
+                <div class="next-date">
+                  <span>Fri</span>
+                  <strong>18</strong>
+                  <span>July 2026</span>
+                </div>
+                <div class="next-details">
+                  <div class="avatar avatar-blue">MC</div>
+                  <div>
+                    <h2>Dr. Maya Chen</h2>
+                    <p>Primary care consultation</p>
+                    <span>10:30 AM · Video visit · 30 minutes</span>
+                  </div>
+                </div>
+                <div class="next-actions">
+                  <button class="primary-button" data-action="join" type="button">Join video visit</button>
+                  <button class="secondary-button" data-action="reschedule" type="button">Reschedule</button>
+                </div>
+              </article>
+
+              <article class="panel timeline-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>All appointments</h2>
+                    <p class="muted">Upcoming and past visits</p>
+                  </div>
+                  <button class="date-filter" type="button">2026 <span aria-hidden="true">⌄</span></button>
+                </div>
+
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <span class="timeline-dot teal-dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>Dr. Maya Chen</strong>
+                      <p>Primary care · Video visit</p>
+                    </div>
+                    <time>18 Jul · 10:30 AM</time>
+                  </div>
+
+                  <div class="timeline-item">
+                    <span class="timeline-dot purple-dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>Dr. Daniel Brooks</strong>
+                      <p>Cardiology · In clinic</p>
+                    </div>
+                    <time>26 Jul · 2:00 PM</time>
+                  </div>
+
+                  <div class="timeline-item muted-item">
+                    <span class="timeline-dot gray-dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>Dr. Maya Chen</strong>
+                      <p>Annual check-up · Video visit</p>
+                    </div>
+                    <time>12 Jun · Completed</time>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="care-planView" data-view-panel="care-plan" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">Your personalized plan</p>
+                <h1>My care plan</h1>
+                <p class="muted">Small, repeatable actions built around your goals.</p>
+              </div>
+              <button class="secondary-button" data-action="share" type="button">Share with care team <span aria-hidden="true">↗</span></button>
+            </div>
+
+            <div class="care-hero panel">
+              <div class="care-hero-copy">
+                <span class="status-chip">● On track</span>
+                <h2>Build a healthier rhythm</h2>
+                <p>Created with Dr. Maya Chen on 12 June 2026. Your next review is in 12 days.</p>
+                <div class="large-progress"><span style="width: 72%"></span></div>
+                <small>67% complete this week</small>
+              </div>
+              <div class="large-ring">
+                <strong>67</strong>
+                <span>percent</span>
+              </div>
+            </div>
+
+            <div class="plan-grid">
+              <article class="panel plan-card">
+                <span class="plan-icon orange" aria-hidden="true">✧</span>
+                <div>
+                  <h2>Move mindfully</h2>
+                  <p>20 minutes of gentle movement, 5 days a week.</p>
+                  <div class="plan-progress"><span style="width: 80%"></span></div>
+                  <small>4 of 5 days complete</small>
+                </div>
+                <button class="check-button done" type="button" aria-pressed="true">✓</button>
+              </article>
+
+              <article class="panel plan-card">
+                <span class="plan-icon blue" aria-hidden="true">⌁</span>
+                <div>
+                  <h2>Stay hydrated</h2>
+                  <p>Work toward 8 glasses of water each day.</p>
+                  <div class="plan-progress"><span style="width: 63%"></span></div>
+                  <small>5 of 8 glasses today</small>
+                </div>
+                <button class="check-button" type="button" aria-pressed="false">＋</button>
+              </article>
+
+              <article class="panel plan-card">
+                <span class="plan-icon purple" aria-hidden="true">☾</span>
+                <div>
+                  <h2>Protect your sleep</h2>
+                  <p>Aim for a consistent 7-8 hour sleep window.</p>
+                  <div class="plan-progress"><span style="width: 92%"></span></div>
+                  <small>7h 42m last night</small>
+                </div>
+                <button class="check-button done" type="button" aria-pressed="true">✓</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="recordsView" data-view-panel="records" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">Clinical review</p>
+                <h1>Report workspace</h1>
+                <p class="muted">Uploaded reports prepared for clear doctor review.</p>
+              </div>
+              <button class="secondary-button" data-action="upload" type="button">Upload document</button>
+            </div>
+
+            <div class="record-summary">
+              <article class="panel summary-card">
+                <span class="summary-icon teal" aria-hidden="true">▤</span>
+                <div>
+                  <strong>12</strong>
+                  <small>Uploaded reports</small>
+                </div>
+              </article>
+              <article class="panel summary-card">
+                <span class="summary-icon purple" aria-hidden="true">⌁</span>
+                <div>
+                  <strong>4</strong>
+                  <small>Imaging studies</small>
+                </div>
+              </article>
+              <article class="panel summary-card">
+                <span class="summary-icon orange" aria-hidden="true">♧</span>
+                <div>
+                  <strong>2</strong>
+                  <small>Need review</small>
+                </div>
+              </article>
+            </div>
+
+            <article class="panel document-enhancer" aria-labelledby="documentEnhancerTitle">
+              <div class="enhancer-header">
+                <div>
+                  <p class="eyebrow">Document enhancer</p>
+                  <h2 id="documentEnhancerTitle">Make uploads doctor-ready</h2>
+                  <p class="muted">Cleaned view, readable text, key context, and a prepared clinical handoff.</p>
+                </div>
+                <div class="enhancer-actions">
+                  <input class="visually-hidden" id="recordUploadInput" type="file" accept="image/*,.pdf" />
+                  <button class="primary-button" data-action="upload" type="button">Upload document</button>
+                  <button class="secondary-button" data-enhancer-action="prepare" type="button">Prepare sample</button>
+                </div>
+              </div>
+
+              <div class="enhancer-grid">
+                <div class="enhancer-preview" id="enhancerPreview" aria-label="Enhanced document preview">
+                  <div class="preview-document">
+                    <span>XR</span>
+                    <strong>Chest X-ray image</strong>
+                    <small>Contrast balanced | Borders cropped | Text ready</small>
+                  </div>
+                </div>
+
+                <div class="enhancer-readiness">
+                  <div class="readiness-score">
+                    <strong id="readinessScore">88%</strong>
+                    <span id="readinessLabel">Ready for doctor review</span>
+                  </div>
+
+                  <div class="enhancement-steps" id="enhancementSteps">
+                    <div class="enhancement-step complete">
+                      <span aria-hidden="true">1</span>
+                      <div>
+                        <strong>Clean visibility</strong>
+                        <p>Crop edges, straighten page, improve contrast, and reduce glare.</p>
+                      </div>
+                    </div>
+                    <div class="enhancement-step complete">
+                      <span aria-hidden="true">2</span>
+                      <div>
+                        <strong>Extract readable text</strong>
+                        <p>Pull report text, dates, facility name, and clinical headings into review format.</p>
+                      </div>
+                    </div>
+                    <div class="enhancement-step">
+                      <span aria-hidden="true">3</span>
+                      <div>
+                        <strong>Prepare doctor handoff</strong>
+                        <p>Attach symptoms, prior reports, patient note, and visit context for clinician review.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button class="text-button" data-enhancer-action="handoff" type="button">Send to doctor queue</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel records-table">
+              <div class="panel-heading">
+                <div>
+                  <h2>Clinical documents</h2>
+                  <p class="muted">Reports, images, and notes shared with the care team</p>
+                </div>
+                <label class="table-search">
+                  <span aria-hidden="true">⌕</span>
+                  <input placeholder="Filter records" aria-label="Filter records" />
+                </label>
+              </div>
+
+              <div class="record-row record-header">
+                <span>Name</span>
+                <span>Type</span>
+                <span>Added</span>
+                <span>Status</span>
+              </div>
+
+              <button class="record-row selected-record" type="button" data-report-id="xray" aria-pressed="true">
+                <strong>Chest X-ray, PA view</strong>
+                <span>Imaging</span>
+                <span>14 Jul 2026</span>
+                <b class="record-status">Needs review</b>
+              </button>
+
+              <button class="record-row" type="button" data-report-id="cbc" aria-pressed="false">
+                <strong>CBC and CRP panel</strong>
+                <span>Lab result</span>
+                <span>28 Jun 2026</span>
+                <b class="record-status">Reviewed</b>
+              </button>
+
+              <button class="record-row" type="button" data-report-id="discharge" aria-pressed="false">
+                <strong>Discharge summary</strong>
+                <span>Clinical note</span>
+                <span>12 Jun 2026</span>
+                <b class="record-status">Current</b>
+              </button>
+            </article>
+
+            <div class="report-workspace" aria-label="Selected report review">
+              <article class="panel report-viewer">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow" id="reportType">Imaging study</p>
+                    <h2 id="reportTitle">Chest X-ray, PA view</h2>
+                    <p class="muted" id="reportMeta">Uploaded 14 Jul 2026 | Requested by Dr. Rahman</p>
+                  </div>
+                  <span class="status-chip" id="reportStatus">Needs clinical review</span>
+                </div>
+
+                <div class="viewer-toolbar" aria-label="Image clarity controls">
+                  <button class="viewer-control" data-viewer-action="zoom-in" type="button">+ Zoom</button>
+                  <button class="viewer-control" data-viewer-action="zoom-out" type="button">- Zoom</button>
+                  <button class="viewer-control" data-viewer-action="contrast" type="button">Contrast</button>
+                  <button class="viewer-control" data-viewer-action="rotate" type="button">Rotate</button>
+                  <span id="viewerState">Zoom 100% | Contrast 100%</span>
+                </div>
+
+                <div class="scan-stage" aria-label="Report image preview">
+                  <div class="scan-film" id="scanFilm" aria-hidden="true">
+                    <span class="scan-rib rib-left"></span>
+                    <span class="scan-rib rib-right"></span>
+                    <span class="scan-spine"></span>
+                    <span class="scan-label">XRAY</span>
+                  </div>
+                </div>
+              </article>
+
+              <aside class="panel report-insights">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Doctor support</p>
+                    <h2>Clinical context</h2>
+                    <p class="muted">AI-assisted organization for clinician judgment.</p>
+                  </div>
+                </div>
+
+                <div class="insight-list" id="reportInsightList">
+                  <div>
+                    <strong>Extracted report text</strong>
+                    <p>Radiology text is ready beside the image for review.</p>
+                  </div>
+                  <div>
+                    <strong>Useful comparison</strong>
+                    <p>Prior chest image is not attached to this visit.</p>
+                  </div>
+                  <div>
+                    <strong>Decision support note</strong>
+                    <p>Confirm findings against symptoms, vitals, and clinician exam.</p>
+                  </div>
+                </div>
+
+                <label class="doctor-note">
+                  Doctor note
+                  <textarea id="doctorNote" rows="4">Please compare with previous imaging before final plan.</textarea>
+                </label>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view" id="simpleView" data-view-panel="simple" hidden>
+            <div class="empty-state panel">
+              <div class="empty-icon" aria-hidden="true">✦</div>
+              <h1 id="simpleTitle">Help center</h1>
+              <p class="muted">This space is ready for the next part of your care journey.</p>
+              <button class="primary-button" data-view-target="overview" type="button">
+                Return to overview <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Close" type="button">×</button>
+        <p class="eyebrow">CareReady Health</p>
+        <h2 id="modalTitle">Book an appointment</h2>
+        <p class="muted">Choose a visit type and your preferred time. Your care team will confirm the booking.</p>
+        <div class="form-grid">
+          <label>
+            Visit type
+            <select>
+              <option>Primary care</option>
+              <option>Cardiology</option>
+              <option>Nutrition support</option>
+            </select>
+          </label>
+          <label>
+            Preferred date
+            <input type="date" value="2026-07-18" />
+          </label>
+        </div>
+        <button class="primary-button full-width" id="modalConfirm" type="button">Request appointment</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
