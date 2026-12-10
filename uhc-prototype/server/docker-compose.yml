@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: uhc
+      POSTGRES_PASSWORD: uhc_dev_only
+      POSTGRES_DB: uhc
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - uhc_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uhc"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  uhc_pg_data:
