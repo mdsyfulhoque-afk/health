@@ -1,0 +1,16 @@
+{
+  "name": "uhc-prototype-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 1 real backend for uhc-prototype: registration -> booking, Postgres-backed, domain.js reused unmodified.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "demo": "node index.js --sim-sms",
+    "test": "node --test --test-concurrency=1 ../tests/api-tests.js ../tests/live-tests.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.12.0"
+  }
+}
